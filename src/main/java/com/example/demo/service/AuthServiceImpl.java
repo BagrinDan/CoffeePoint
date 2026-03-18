@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor // Automated DI
-public class AuthServiceImpl implements AuthService {
+public class AuthServiceImpl implements AuthService{
     private final JwtCore jwtCore;
     private final AuthenticationManager authenticationManager;
 
