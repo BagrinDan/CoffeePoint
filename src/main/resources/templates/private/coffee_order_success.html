@@ -10,10 +10,18 @@
     <h1>Thank you for order!</h1>
 
     <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
-        Price: <span th:text="${price}">0.00</span>
+        Coffee: <span th:text="${order}">beverage</span>
     </p>
     <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
-        Coffee: <span th:text="${order}">beverage</span>
+        Price: <span th:text="${price}">0.00</span>
+    </p>
+    <p th:if="${discount > 0}" style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
+        Discount: <span th:text="${#numbers.formatDecimal(discount * 100, 0, 0)} + '%'"></span>
+    </p>
+
+    <p th:if="${discount > 0}"
+       style="font-weight: bold; font-size: 25px; color: #8b5e3c;">
+        Final price: <span th:text="${#numbers.formatDecimal(discount_price, 1, 2)}"></span>
     </p>
 
     <a th:href="@{/}">Main menu</a>

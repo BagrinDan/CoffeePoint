@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Thank you for order</title>
+    <link rel="stylesheet" href="/private/coffee_order_success.css">
+</head>
+<body>
+<div class="success-container">
+    <h1>Thank you for order!</h1>
+
+    <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
+        Price: <span th:text="${price}"></span>
+    </p>
+    <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
+        Coffee: <span th:text="${order}"></span>
+    </p>
+
+    <a th:href="@{/}">Main menu</a>
+</div>
+
+</body>
+</html>

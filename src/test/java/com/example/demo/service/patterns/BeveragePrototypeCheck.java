@@ -1,9 +1,9 @@
 package com.example.demo.service.patterns;
 
-import com.example.demo.model.coffee.Beverage;
-import com.example.demo.model.coffee.BeveragePrototype;
-import com.example.demo.model.coffee.Latte;
-import com.example.demo.service.coffee_service.component.Sugar;
+import com.example.demo.model.decorator.coffee.Beverage;
+import com.example.demo.model.decorator.coffee.BeveragePrototype;
+import com.example.demo.model.decorator.coffee.Latte;
+import com.example.demo.model.decorator.component.Sugar;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

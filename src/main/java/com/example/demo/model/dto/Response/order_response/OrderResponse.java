@@ -6,10 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
+
 @Data
 @Getter
 @SuperBuilder
 @NoArgsConstructor
 public abstract class OrderResponse {
-    protected double price;
+    protected BigDecimal price;
 }

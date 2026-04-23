@@ -1,4 +1,4 @@
-package com.example.demo.model.coffee;
+package com.example.demo.model.decorator.coffee;
 
 public class BeveragePrototype implements Prototype {
 

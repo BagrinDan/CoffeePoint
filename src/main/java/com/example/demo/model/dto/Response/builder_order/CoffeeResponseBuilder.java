@@ -1,8 +1,10 @@
 package com.example.demo.model.dto.Response.builder_order;
 
+import com.example.demo.model.decorator.coffee.Beverage;
 import com.example.demo.model.dto.Response.order_response.CoffeeOrderResponse;
 import com.example.demo.model.enums.coffee_enums.CondimentEnum;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class CoffeeResponseBuilder implements OrderBuilder{
@@ -19,7 +21,12 @@ public class CoffeeResponseBuilder implements OrderBuilder{
     }
 
     public CoffeeResponseBuilder price(double price) {
-        response.setPrice(price);
+        response.setPrice(BigDecimal.valueOf(price));
+        return this;
+    }
+
+    public CoffeeResponseBuilder beverage(Beverage beverage){
+        response.setBeverage(beverage);
         return this;
     }
 

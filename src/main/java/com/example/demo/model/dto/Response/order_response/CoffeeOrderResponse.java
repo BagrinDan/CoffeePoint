@@ -1,11 +1,11 @@
 package com.example.demo.model.dto.Response.order_response;
 
 
+import com.example.demo.model.decorator.coffee.Beverage;
 import com.example.demo.model.enums.coffee_enums.CondimentEnum;
-import com.example.demo.service.coffee_service.component.Condiment;
 import lombok.*;
-import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
@@ -14,4 +14,5 @@ import java.util.List;
 public class CoffeeOrderResponse extends OrderResponse{
     private String coffee;
     private List<CondimentEnum> condimentList;
+    private Beverage beverage;
 }

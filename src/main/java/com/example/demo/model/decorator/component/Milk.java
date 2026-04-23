@@ -1,5 +1,5 @@
-package com.example.demo.service.coffee_service.component;
-import com.example.demo.model.coffee.Beverage;
+package com.example.demo.model.decorator.component;
+import com.example.demo.model.decorator.coffee.Beverage;
 
 
 public class Milk extends Condiment{

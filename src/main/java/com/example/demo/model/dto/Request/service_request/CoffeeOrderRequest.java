@@ -20,9 +20,7 @@ import java.util.List;
 @SuperBuilder
 @NoArgsConstructor
 public class CoffeeOrderRequest extends OrderRequest{
-    // Coffee
     private CoffeeEnum coffeeType;
-
-    // Condiment
     private List<CondimentEnum> condimentEnum;
+
 }

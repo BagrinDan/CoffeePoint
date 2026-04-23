@@ -8,19 +8,24 @@
     </head>
 
     <body>
-    <form th:action="@{/coffee/create_order}" method="post">
-        <label for="coffeeType">Coffee</label>
-        <select name="coffeeType" id="coffeeType" required>
-            <option value="AMERICANO">Americano</option>
-            <option value="LATTE">Latte</option>
-            <option value="ESPRESSO">Espresso</option>
-        </select>
+        <form method="post">
+            <h1> Order Coffee</h1>
+            <select name="coffeeType">
+                <option value="AMERICANO">Americano</option>
+                <option value="LATTE">Latte</option>
+                <option value="ESPRESSO">Espresso</option>
+            </select>
+            <p></p>
 
-        <label>Condiments</label>
-        <input type="checkbox" name="condimentEnum" value="MILK"> Milk
-        <input type="checkbox" name="condimentEnum" value="SUGAR"> Sugar
+            <input type="checkbox" name="condimentEnum" value="MILK"> Milk
+            <input type="checkbox" name="condimentEnum" value="SUGAR"> Sugar
 
-        <button type="submit">Order</button>
-    </form>
-</body>
+            <label for="coupon">Coupon code:</label>
+            <input type="text" id="coupon" name="coupon" placeholder="Enter coupon code">
+            <p></p>
+
+            <button type="submit" formaction="/coffee/create_order">Order</button>
+            <button type="submit" formaction="/coffee/coffee_bundle">Add to Bundle</button>
+        </form>
+    </body>
 </html>

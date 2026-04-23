@@ -1,24 +1,24 @@
-package com.example.demo.model.coffee;
+package com.example.demo.model.decorator.coffee;
 
 
-public class Espresso extends Beverage {
+public class Latte extends Beverage{
     @Override
     public double getPrice() {
-        return 0.99;
+        return 2.99;
     }
 
     @Override
     public String getDescription(){
-        return "Espresso";
+        return "Latte";
     }
 
     @Override
     public String toString(){
-        return "Espresso";
+        return "Latte";
     }
 
     @Override
     public Beverage cloneObject() {
-        return new Espresso();
+        return new Latte();
     }
 }

@@ -10,6 +10,7 @@ import com.example.demo.service.snack_service.snack_abs_factory.SnackProducer;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -27,10 +28,14 @@ public class SnackServiceImpl implements SnackService {
         Snack snack = producerResponse.getSnack();
         Packing packing = producerResponse.getPacking();
 
+        double finalPrice = snack.getPrice() + packing.getPrice(); // Sum prices to convert it in BigDecimal in builder
+
         return SnackOrderResponse.builder()
                 .snack(snack.getDescription())
                 .packing(packing.getDescription())
-                .price(snack.getPrice() + packing.getPrice())
+                .snackType(snack)
+                .packingType(packing)
+                .price(BigDecimal.valueOf(finalPrice)) //BigDecimal.valueOf(comboOrder.getPrice())
                 .build();
     }
 

@@ -1,8 +1,9 @@
-package com.example.demo.model.coffee;
+package com.example.demo.model.decorator.coffee;
 
 
+import com.example.demo.model.composite.OrderComponent;
 
-public class Americano extends Beverage{
+public class Americano extends Beverage  {
     @Override
     public double getPrice() {
         return 1.99;
@@ -18,6 +19,7 @@ public class Americano extends Beverage{
         return "Americano";
     }
 
+    // Prototype
     @Override
     public Beverage cloneObject() {
         return new Americano();

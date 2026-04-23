@@ -17,14 +17,48 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 
-
+// "Legacy" auth code
 @Service
 @RequiredArgsConstructor // Automated DI
-public class AuthServiceImpl implements AuthService{
+public class AuthServiceImpl{
     private final JwtCore jwtCore;
     private final AuthenticationManager authenticationManager;
 
-    // Auth Method
+    /*
+        Passing [String name] and [String password] directly is not ideal. We should use a DTO instead.
+        However, to implement the [Adapter], I'll keep this method more legacy-style for now
+    */
+    public ResponseEntity<?> authUser(String login, String password, HttpServletResponse response){
+        try{
+            Authentication auth = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            login,
+                            password
+                    )
+            );
+
+            String token = jwtCore.generateToken(auth);
+
+            System.out.println("Token: " + token);
+
+            Cookie cookie = new Cookie("jwt-token", token);
+            cookie.setHttpOnly(true);
+            cookie.setSecure(false);
+            cookie.setPath("/");
+            cookie.setMaxAge(jwtCore.getLifeTime());
+
+            response.addCookie(cookie);
+
+            SecurityContextHolder.getContext().setAuthentication(auth);
+            return ResponseEntity.ok().body("Welcome " + jwtCore.getNameFromJwt(token));
+
+        } catch (BadCredentialsException ex){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid username or password");
+        }
+    }
+
+    /* Initial method, in case
+
     public ResponseEntity<?> authUser(SignInRequest request, HttpServletResponse response){
         try{
             Authentication auth = authenticationManager.authenticate(
@@ -53,4 +87,5 @@ public class AuthServiceImpl implements AuthService{
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid username or password");
         }
     }
+    */
 }

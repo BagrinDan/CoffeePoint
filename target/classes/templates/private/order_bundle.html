@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Order bundle</title>
+    <link rel="stylesheet" href="/private/order_bundle.css">
+
+</head>
+<body>
+<div class="login-container">
+    <h2>Your orders</h2>
+
+    <!-- Coffee Orders -->
+    <h3>Coffee</h3>
+    <div class="order-item" th:each="item : ${coffeeItems}">
+        <span class="name" th:text="${item.description}"></span>
+        <span class="price" th:text="${item.price} + ' MDL'"></span>
+    </div>
+
+    <h3>Snack</h3>
+    <div class="order-list">
+        <div class="order-item" th:each="item : ${snackItems}">
+            <span class="name" th:text="${item.description}"></span>
+            <span class="price" th:text="${item.price} + ' MDL'"></span>
+        </div>
+    </div>
+
+    <!-- Total -->
+    <div class="total">
+        <h3>Total:</h3>
+        <span th:text="${total} + ' MDL'"></span>
+    </div>
+
+</div>
+</body>
+</html>

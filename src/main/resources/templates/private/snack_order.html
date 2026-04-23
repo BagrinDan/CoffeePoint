@@ -8,14 +8,20 @@
 </head>
 
 <body>
-<form th:action="@{/snack/create_order}" method="post">
-    <label for="snackType">Snack</label>
-    <select name="snackType" id="snackType" required>
-        <option value="CHEESEPIE">Placinta cu brinza</option>
-        <option value="CHOCOLATEDONUT">Donut cu chocolata</option>
-    </select>
 
-    <button type="submit">Order</button>
-</form>
+    <body>
+    <form method="post">
+        <h1> Order Coffee</h1>
+        <select name="snackType" id="snackType" required>
+            <option value="CHEESEPIE">Placinta cu brinza</option>
+            <option value="CHOCOLATEDONUT">Donut cu chocolata</option>
+        </select>
+        <p></p>
+
+        <button type="submit" formaction="/snack/create_order">Order</button>
+        <button type="submit" formaction="/snack/snack_bundle">Add to Bundle</button>
+    </form>
+    </body>
+
 </body>
 </html>

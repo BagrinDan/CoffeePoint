@@ -30,4 +30,9 @@ public class OrderPageController {
     public String snackOrderSuccessPage(){
         return "private/snack_order_success";
     }
+
+    @GetMapping("/order_bundle")
+    public String orderBundlePage(){
+        return "private/order_bundle";
+    }
 }
