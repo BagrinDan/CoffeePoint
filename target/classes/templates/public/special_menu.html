@@ -1,22 +1,50 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
-    <head>
-        <meta charset="UTF-8">
-        <title>Special menu</title>
-        <link rel="stylesheet" href="/public/special_menu.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Special menu</title>
+    <link rel="stylesheet" href="/public/special_menu.css">
+</head>
+<body>
 
-    </head>
+<div class="container">
+    <!-- Левая карточка: Меню -->
+    <div class="card menu-card">
+        <h2>Special Menu</h2>
+        <div class="menu-section">
+            <h3>COMBOS</h3>
+            <p style="font-weight: bold; font-size: 16px; margin-top: -5px; margin-bottom: 15px;">
+                🔥 Current promotion: 10% discount on all combos!
+            </p>
+            <ul>
+                <li>
+                    <span class="item-name">Student Combo</span>
+                    <span class="item-price">$2.49</span>
+                </li>
+                <li>
+                    <span class="item-name">Employee Combo</span>
+                    <span class="item-price">$3.98</span>
+                </li>
+            </ul>
+            </ul>
+        </div>
+    </div>
 
-    <body>
-    <form th:action="@{/private/combo_order}" method="post">
-        <label for="comboType">Special Menu</label>
-        <select name="comboType" id="comboType" required>
-            <option value="STUDENT">Student Combo</option>
-            <option value="EMPLOYEE">Employee Combo</option>
-        </select>
+    <div class="card order-card">
+        <h2>Combo Order</h2>
+        <form th:action="@{/private/combo_order}" method="post">
+            <div class="form-group">
+                <label for="comboType">Select Combo:</label>
+                <select name="comboType" id="comboType" required>
+                    <option value="STUDENT">Student Combo</option>
+                    <option value="EMPLOYEE">Employee Combo</option>
+                </select>
+            </div>
 
-        <button type="submit">Order</button>
-    </form>
+            <button type="submit" class="btn-submit">Order</button>
+        </form>
+    </div>
+</div>
 
 </body>
 </html>

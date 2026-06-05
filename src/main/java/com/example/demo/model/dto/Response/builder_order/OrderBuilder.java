@@ -5,6 +5,10 @@ import com.example.demo.model.enums.coffee_enums.CondimentEnum;
 
 import java.util.List;
 
+/*
+    [Builder]
+*/
+
 public interface OrderBuilder {
     OrderBuilder coffee(String coffee);
     OrderBuilder condimentList(List<CondimentEnum> condiments);

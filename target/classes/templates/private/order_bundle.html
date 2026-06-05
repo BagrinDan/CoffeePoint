@@ -2,34 +2,205 @@
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Order bundle</title>
-    <link rel="stylesheet" href="/private/order_bundle.css">
+    <title>Order Bundle</title>
 
+    <style>
+        /* Базовые настройки страницы */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f0e6; /* Мягкий кремовый фон */
+            padding: 40px;
+            color: #3b2f2f;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Контейнер корзины (карточка) */
+        .login-container {
+            width: 450px;
+            background: #fff7f0; /* Светло-кофейный фон карточки */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(59, 47, 47, 0.15);
+            border: 1px solid #e6dcd3;
+        }
+
+        /* Главный заголовок */
+        .login-container h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 26px;
+            color: #5c4033; /* Темно-шоколадный цвет */
+            border-bottom: 2px solid #8b5e3c;
+            padding-bottom: 10px;
+        }
+
+        /* Секция Bundle Info */
+        .bundle-info {
+            background: #fdf5ec;
+            border: 2px dashed #8b5e3c;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .bundle-info h4 {
+            margin: 0 0 5px 0;
+            color: #8b5e3c;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .bundle-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #5c4033;
+        }
+
+        /* Заголовки категорий (Coffee, Snack) */
+        .login-container h3 {
+            font-size: 16px;
+            color: #8b5e3c; /* Карамельно-коричневый */
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Список элементов */
+        .order-list {
+            margin-bottom: 15px;
+        }
+
+        /* Строка с элементом заказа (название + цена) */
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 4px solid #8b5e3c; /* Коричневый маркер слева */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease;
+        }
+
+        /* Легкий интерактивный сдвиг при наведении мыши */
+        .order-item:hover {
+            transform: translateX(4px);
+        }
+
+        /* Название позиции */
+        .order-item .name {
+            font-weight: 500;
+            color: #3b2f2f;
+            font-size: 15px;
+        }
+
+        /* Цена позиции */
+        .order-item .price {
+            font-weight: bold;
+            color: #d2691e; /* Выделение цены янтарным цветом */
+            font-size: 15px;
+        }
+
+        /* Блок итоговой суммы */
+        .total {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px dashed #d9bfae; /* Пунктирная линия разделения */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        /* Надпись Total: */
+        .total h3 {
+            margin: 0;
+            font-size: 22px;
+            color: #5c4033;
+        }
+
+        .total span {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8b5e3c;
+            background-color: #fff0e0;
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid #e6caa7;
+        }
+
+        /* Кнопка покупки */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: #8b5e3c;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(139, 94, 60, 0.2);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #724c2e;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+    </style>
 </head>
 <body>
 <div class="login-container">
-    <h2>Your orders</h2>
+    <h2>Your Bundle Order</h2>
 
-    <!-- Coffee Orders -->
+    <!-- Блок информации о самом бандле -->
+    <div class="bundle-info" th:if="${bundleName != null}">
+        <h4>Selected Bundle</h4>
+        <div class="bundle-name" th:text="${bundleName}">Breakfast Combo</div>
+    </div>
+
     <h3>Coffee</h3>
-    <div class="order-item" th:each="item : ${coffeeItems}">
-        <span class="name" th:text="${item.description}"></span>
-        <span class="price" th:text="${item.price} + ' MDL'"></span>
+    <div class="order-list">
+        <div class="order-item" th:each="item : ${coffeeItems}">
+            <span class="name" th:text="${item.description}">Espresso</span>
+            <span class="price" th:text="${item.price} + ' $'">60 $</span>
+        </div>
     </div>
 
     <h3>Snack</h3>
     <div class="order-list">
         <div class="order-item" th:each="item : ${snackItems}">
-            <span class="name" th:text="${item.description}"></span>
-            <span class="price" th:text="${item.price} + ' MDL'"></span>
+            <span class="name" th:text="${item.description}">Croissant</span>
+            <span class="price" th:text="${item.price} + ' $'">45 $</span>
         </div>
     </div>
 
-    <!-- Total -->
     <div class="total">
-        <h3>Total:</h3>
-        <span th:text="${total} + ' MDL'"></span>
+        <h3>Total Price:</h3>
+        <span th:text="${#numbers.formatDecimal(total, 1, 2)} + ' $'">0.00 $</span>
     </div>
+
+    <form th:action="@{/private/order_bundle/purchase}" method="post">
+        <button type="submit" class="btn-submit">Confirm &amp; Buy Now</button>
+    </form>
+    <p></p>
+    <form th:action="@{/}" method="get">
+        <button type="submit" class="btn-submit">Go back</button>
+    </form>
 
 </div>
 </body>

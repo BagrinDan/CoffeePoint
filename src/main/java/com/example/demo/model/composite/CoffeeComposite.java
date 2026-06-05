@@ -2,6 +2,7 @@ package com.example.demo.model.composite;
 
 import com.example.demo.model.decorator.coffee.Beverage;
 import lombok.Getter;
+import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
 
@@ -9,9 +10,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+
+/*
+    Composite A
+*/
+
 @Getter
 @Component
-@SessionScope
+@SessionScope(proxyMode = ScopedProxyMode.TARGET_CLASS)
 public class CoffeeComposite implements OrderComponent{
 
     private final List<OrderComponent> items;
@@ -24,6 +30,10 @@ public class CoffeeComposite implements OrderComponent{
         if (component != null) {
             items.add(component);
         }
+    }
+
+    public void clear() {
+        items.clear();
     }
 
     public void remove(OrderComponent component){

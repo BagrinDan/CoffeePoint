@@ -65,6 +65,15 @@ public class SecurityConfig {
                         // --- Public stuff ---
                         .requestMatchers("/",
                                 "/public/**",
+                                "/private/*.css",
+                                "/public/*.css",
+                                "/static/private/*.css",
+                                "/static/public/*.css",
+                                "/private/css/**",
+                                "/private/*.css",
+                                "/private/review/**",
+                                "/*.css",
+                                "/static/private/coffee_order.css",
 
                                 "/api/auth/signin",
                                 "/api/login",

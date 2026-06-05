@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Order System</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        button { background-color: #6f4e37; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #5d4037; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Order coffee</h2>
+    <p>Chain of Responsibility Pattern Demo</p>
+    <hr>
+
+    <!-- Форма отправляет POST запрос на /private/get_chain -->
+    <form th:action="@{/private/get_chain}" method="post">
+
+        <div class="form-group">
+            <label for="type">Тип напитка:</label>
+            <input type="text" id="type" name="type" placeholder="Например: Капучино" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="isPaid" value="true"> Оплачено
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="isReady" value="true"> Готов к выдаче (для проверки логики)
+            </label>
+        </div>
+
+        <button type="submit">Обработать заказ</button>
+    </form>
+</div>
+
+</body>
+</html>

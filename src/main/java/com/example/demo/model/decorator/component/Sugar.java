@@ -3,13 +3,18 @@ import com.example.demo.model.decorator.coffee.Beverage;
 
 
 public class Sugar extends Condiment {
+
+    private final double price;
+
     public Sugar(Beverage beverage){
         super(beverage);
+        this.price = 0.15;
     }
+
 
     @Override
     public double getPrice() {
-        return beverage.getPrice() + 0.15;
+        return beverage.getPrice() + this.price;
     }
 
     @Override
@@ -22,8 +27,4 @@ public class Sugar extends Condiment {
         return getDescription();
     }
 
-    @Override
-    public Beverage cloneObject() {
-        return new Sugar(this.beverage.cloneObject());
-    }
 }

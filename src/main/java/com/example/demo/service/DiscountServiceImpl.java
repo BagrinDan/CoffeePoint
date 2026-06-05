@@ -12,7 +12,7 @@ import java.time.LocalDate;
 public class DiscountServiceImpl implements DiscountService {
 
     private final BigDecimal discount = new BigDecimal("0.1");
-    private final DayOfWeek discountTime = DayOfWeek.MONDAY;
+    private final DayOfWeek discountTime = DayOfWeek.THURSDAY; // FRIDAY
 
     @Override
     public BigDecimal makeDiscount(BigDecimal price){

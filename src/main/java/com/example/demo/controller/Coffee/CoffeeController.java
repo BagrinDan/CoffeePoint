@@ -1,11 +1,9 @@
 package com.example.demo.controller.Coffee;
 
 import com.example.demo.model.composite.CoffeeComposite;
-import com.example.demo.model.decorator.coffee.Americano;
 import com.example.demo.model.dto.Request.service_request.CoffeeOrderRequest;
 import com.example.demo.model.dto.Response.order_response.CoffeeOrderResponse;
-import com.example.demo.model.dto.Response.order_response.OrderResponse;
-import com.example.demo.service.inteface.service_interfaces.CoffeeService;
+import com.example.demo.service.factory.CoffeeService;
 import org.springframework.ui.Model;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +30,7 @@ public class CoffeeController {
 
         model.addAttribute("price", response.getPrice());
         model.addAttribute("order", response.getCoffee());
+        model.addAttribute("contains", response.isContains());
 
         return "private/coffee_order_success";
     }
@@ -42,31 +41,10 @@ public class CoffeeController {
 
         coffeeComposite.add(response.getBeverage());
 
-        System.out.println(coffeeComposite.getItems());
-
         model.addAttribute("coffeeItems", coffeeComposite.getItems());
         model.addAttribute("total", coffeeComposite.getPrice());
 
-        return "private/order_bundle";
+        return "redirect:/private/order_bundle";
     }
 
-    // TODO: Rest of controller functions
-
-    @PostMapping("/get_order")
-    public ResponseEntity<?> getOrder(@Valid @RequestBody CoffeeOrderRequest orderRequest){
-
-        return ResponseEntity.ok("List of orders...");
-    }
-
-    @PostMapping("/update_order")
-    public ResponseEntity<?> updateOrder(@Valid @RequestBody CoffeeOrderRequest orderRequest){
-
-        return ResponseEntity.ok("Order updated");
-    }
-
-    @PostMapping("/delete_order")
-    public ResponseEntity<?> deleteOrder(@Valid @RequestBody CoffeeOrderRequest orderRequest){
-
-        return ResponseEntity.ok("Order deleted");
-    }
 }

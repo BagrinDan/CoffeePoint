@@ -2,12 +2,14 @@ package com.example.demo.model.composite;
 
 import lombok.Getter;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.SessionScope;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Component
 @Getter
+@SessionScope
 public class SnackComposite implements OrderComponent{
 
     private final List<OrderComponent> items;
@@ -24,6 +26,9 @@ public class SnackComposite implements OrderComponent{
         this.items.remove(component);
     }
 
+    public void clear() {
+        items.clear();
+    }
 
     @Override
     public String getDescription() {

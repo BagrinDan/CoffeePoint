@@ -7,6 +7,10 @@ import com.example.demo.model.enums.coffee_enums.CondimentEnum;
 import java.math.BigDecimal;
 import java.util.List;
 
+/*
+    [Concrete Builder]
+*/
+
 public class CoffeeResponseBuilder implements OrderBuilder{
     protected CoffeeOrderResponse response = new CoffeeOrderResponse();
 
@@ -27,6 +31,11 @@ public class CoffeeResponseBuilder implements OrderBuilder{
 
     public CoffeeResponseBuilder beverage(Beverage beverage){
         response.setBeverage(beverage);
+        return this;
+    }
+
+    public CoffeeResponseBuilder contains(boolean bool){
+        response.setContains(bool);
         return this;
     }
 

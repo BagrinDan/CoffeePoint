@@ -26,7 +26,7 @@ public class MenuApiController {
         model.addAttribute("discount", response.getDiscount());
         model.addAttribute("discount_price", response.getDiscountPrice());
 
-        return "private/coffee_order_success";
+        return "private/combo_order_success";
     }
 
 

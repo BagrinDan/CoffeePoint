@@ -4,7 +4,7 @@ package com.example.demo.controller.snack;
 import com.example.demo.model.composite.SnackComposite;
 import com.example.demo.model.dto.Request.service_request.SnackOrderRequest;
 import com.example.demo.model.dto.Response.order_response.SnackOrderResponse;
-import com.example.demo.service.inteface.service_interfaces.SnackService;
+import com.example.demo.service.abs_factory.SnackService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -38,10 +38,10 @@ public class SnackController {
         snackComposite.add(response.getSnackType());
 
         model.addAttribute("snackItems", snackComposite.getItems());
-
         model.addAttribute("total", snackComposite.getPrice());
 
-        return "private/order_bundle";
+        return "redirect:/private/order_bundle";
+
     }
 
 }

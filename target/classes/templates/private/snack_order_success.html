@@ -3,23 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <title>Thank u for order</title>
-    <link rel="stylesheet" href="/private/snack_order_success.css">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f0e6;
+            color: #3b2f2f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
 
+        .success-container {
+            text-align: center;
+            background-color: #fff7f0;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2);
+            width: 100%;
+            max-width: 420px; /* Чтобы контейнер по ширине совпадал с формой заказа */
+            box-sizing: border-box;
+        }
+
+        .success-container h1 {
+            color: #5c4033;
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        /* Вынес инлайновые стили параграфов сюда */
+        .success-container p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #8b5e3c;
+            margin: 12px 0;
+        }
+
+        /* Обычный текст внутри параграфа сделаем чуть темнее для контраста,
+           а значения из Thymeleaf останутся коричневыми */
+        .success-container p span {
+            color: #3b2f2f;
+            font-weight: normal;
+        }
+
+        .success-container a {
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 30px;
+            padding: 12px 24px;
+            background-color: #8b5e3c;
+            color: #fffaf0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background-color 0.2s ease;
+        }
+
+        .success-container a:hover {
+            background-color: #5c4033;
+        }
+    </style>
 </head>
 <body>
+
 <div class="success-container">
-    <h1>Thank you for order!</h1>
+    <h1>Thank you for your order!</h1>
 
-
-    <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
-        Price: <span th:text="${price}">0.00</span>
-    </p>
-    <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
-        Snack: <span th:text="${snack}">snack</span>
-    </p>
-    <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
-        Packing: <span th:text="${packing}">packing</span>
-    </p>
+    <p>Price $: <span th:text="${price}">0.00</span></p>
+    <p>Snack: <span th:text="${snack}">snack</span></p>
+    <p>Packing: <span th:text="${packing}">packing</span></p>
 
     <a th:href="@{/}">Back to home</a>
 </div>

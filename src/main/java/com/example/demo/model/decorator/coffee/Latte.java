@@ -2,9 +2,20 @@ package com.example.demo.model.decorator.coffee;
 
 
 public class Latte extends Beverage{
+
+    private double price = 2.99;
+
+    public Latte(double price){
+        this.price = price;
+    }
+
+    public Latte(){
+        this.price = 2.99;
+    }
+
     @Override
     public double getPrice() {
-        return 2.99;
+        return price;
     }
 
     @Override
@@ -17,8 +28,4 @@ public class Latte extends Beverage{
         return "Latte";
     }
 
-    @Override
-    public Beverage cloneObject() {
-        return new Latte();
-    }
 }

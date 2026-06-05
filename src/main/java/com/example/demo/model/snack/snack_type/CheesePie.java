@@ -2,6 +2,10 @@ package com.example.demo.model.snack.snack_type;
 
 import lombok.Getter;
 
+/*
+    [Concrete Product A]
+*/
+
 @Getter
 public class CheesePie extends Snack {
     protected String description = "CheesePie";

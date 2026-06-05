@@ -4,6 +4,10 @@ import com.example.demo.model.composite.OrderComponent;
 import com.example.demo.model.enums.snack_enums.SnackEnum;
 import lombok.Getter;
 
+/*
+    [Concrete product]
+*/
+
 @Getter
 public abstract class Snack implements OrderComponent {
     protected String description = "Unknown snack";

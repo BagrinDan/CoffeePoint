@@ -2,8 +2,8 @@ package com.example.demo.service.proxy;
 
 import com.example.demo.model.dto.Request.service_request.CoffeeOrderRequest;
 import com.example.demo.model.dto.Response.order_response.CoffeeOrderResponse;
-import com.example.demo.service.coffee_service.CoffeeServiceImpl;
-import com.example.demo.service.inteface.service_interfaces.CoffeeService;
+import com.example.demo.service.factory.CoffeeServiceImpl;
+import com.example.demo.service.factory.CoffeeService;
 
 
 
@@ -16,7 +16,7 @@ public class ProxyCoffee implements CoffeeService {
 
     @Override
     public CoffeeOrderResponse order(CoffeeOrderRequest orderRequest) {
-        if(orderRequest.getCondimentEnum().size() > 5){
+        if(orderRequest.getCondimentEnum() != null && orderRequest.getCondimentEnum().size() > 5){
             throw new IllegalArgumentException("[*] No more than 5 condiment");
         }
         return coffeeService.order(orderRequest);

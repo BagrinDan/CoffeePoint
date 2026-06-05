@@ -22,5 +22,4 @@ import java.util.List;
 public class CoffeeOrderRequest extends OrderRequest{
     private CoffeeEnum coffeeType;
     private List<CondimentEnum> condimentEnum;
-
 }

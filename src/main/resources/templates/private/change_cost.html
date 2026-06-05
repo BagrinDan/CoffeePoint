@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление ценами</title>
+    <style>
+        .observer-card { border: 1px solid #ccc; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .price-display { font-size: 1.5em; color: #2c3e50; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Панель управления ценами (Observer Pattern)</h2>
+
+<!-- 1. Отображение текущей базовой цены в PriceManager -->
+<div class="observer-card">
+    <p>Текущая цена в системе: <span class="price-display" th:text="${currentPrice}">5.0</span> $</p>
+</div>
+
+<hr>
+
+<!-- 2. Форма изменения цены -->
+<form th:action="@{/private/update_price}" th:object="${priceForm}" method="post">
+    <label>Установить новую цену для всех наблюдателей:</label><br>
+
+    <input type="range" th:field="*{price}" min="1.0" max="10.0" step="0.5"
+           oninput="this.nextElementSibling.value = this.value">
+    <output th:text="${priceForm.price}">5.0</output>
+
+    <button type="submit">Обновить цену</button>
+</form>
+
+<hr>
+
+<!-- 3. Список активных наблюдателей -->
+<h3>Активные наблюдатели (Объекты, следящие за ценой):</h3>
+<div th:if="${#lists.isEmpty(observers)}">
+    <p>Empty list</p>
+</div>
+
+<ul>
+    <li th:each="observer : ${observers}" class="observer-card">
+        <strong>Beverage:</strong> <span th:text="${observer.name}">Denumire</span> |
+        <strong>Pret:</strong> <span th:text="${observer.price}">0.0</span> $
+    </li>
+</ul>
+
+<hr>
+
+<!-- 4. Кнопка добавления нового наблюдателя -->
+<form th:action="@{/private/add_observer}" method="post">
+    <button type="submit" style="background-color: #e74c3c; color: white; padding: 10px;">
+        Add flatwhite (Observer)
+    </button>
+</form>
+
+</body>
+</html>

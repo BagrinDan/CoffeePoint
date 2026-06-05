@@ -1,15 +1,21 @@
 package com.example.demo.model.decorator.component;
 import com.example.demo.model.decorator.coffee.Beverage;
 
+/*
+    [Concrete Condiment]
+*/
 
 public class Milk extends Condiment{
+    private double price;
+
     public Milk(Beverage beverage){
         super(beverage);
+        this.price = 0.25;
     }
 
     @Override
     public double getPrice() {
-        return beverage.getPrice() + 0.25;
+        return beverage.getPrice() + this.price;
     }
 
     @Override
@@ -21,8 +27,5 @@ public class Milk extends Condiment{
     public String toString(){
         return getDescription();
     }
-    @Override
-    public Beverage cloneObject() {
-        return new Milk(this.beverage.cloneObject());
-    }
+
 }

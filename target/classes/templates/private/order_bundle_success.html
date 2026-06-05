@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchase Successful</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f0e6;
+            padding: 40px;
+            color: #3b2f2f;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .success-container {
+            width: 450px;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(59, 47, 47, 0.15);
+            border: 1px solid #e6dcd3;
+            text-align: center;
+        }
+
+        /* Iconița verde de succes */
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #4ece7c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            font-weight: bold;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 10px rgba(78, 206, 124, 0.3);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c5e3b; /* Verde închis pentru succes */
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #6e5d53;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Detalii chitanță */
+        .receipt-card {
+            background-color: #fff7f0;
+            border: 1px solid #e6caa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .receipt-row:last-child {
+            margin-bottom: 0;
+            padding-top: 10px;
+            border-top: 1px dashed #d9bfae;
+            font-weight: bold;
+            font-size: 18px;
+            color: #5c4033;
+        }
+
+        .label {
+            color: #8b5e3c;
+        }
+
+        .value {
+            color: #3b2f2f;
+        }
+
+        /* Buton înapoi la magazin */
+        .btn-back {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #8b5e3c;
+            color: white;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #724c2e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="success-container">
+    <!-- Simbol Checkmark pentru succes -->
+    <div class="success-icon">&checkmark;</div>
+
+    <h2>Payment Successful!</h2>
+    <p>Thank you for your order. Your coffee and snacks are being prepared right now.</p>
+
+    <div class="receipt-card">
+        <div class="receipt-row">
+            <span class="label">Bundle:</span>
+            <span class="value" th:text="${bundleName}">Morning Energy Combo</span>
+        </div>
+        <div class="receipt-row">
+            <span class="label">Status:</span>
+            <span class="value" style="color: #4ece7c; font-weight: bold;">Paid</span>
+        </div>
+        <div class="receipt-row">
+            <span class="label">Total Charged:</span>
+            <span th:text="${#numbers.formatDecimal(total, 1, 2)} + ' $'">0.00 $</span>
+        </div>
+    </div>
+
+    <!-- Buton de întoarcere -->
+    <a href="/" class="btn-back">Order Something Else</a>
+</div>
+
+</body>
+</html>

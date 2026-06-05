@@ -1,6 +1,7 @@
 package com.example.demo.model.dto.Response.order_response;
 
 
+import lombok.Builder;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,8 +11,8 @@ import java.math.BigDecimal;
 
 @Data
 @Getter
-@SuperBuilder
 @NoArgsConstructor
+@SuperBuilder
 public abstract class OrderResponse {
     protected BigDecimal price;
 }

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bridge Pattern: Makers &amp; Products</title>
+    <!-- Вшитый CSS из кофейной тематики -->
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f0e6;
+            padding: 40px;
+            color: #3b2f2f;
+        }
+
+        form {
+            width: 600px; /* Увеличено с 420px, чтобы поместились две колонки */
+            margin: 0 auto;
+            background: #fff7f0;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            color: #5c4033;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Карточки-секции */
+        .section {
+            background: #fff8f0;
+            border: 1px solid #d9bfae;
+            padding: 18px;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        .section h2 {
+            margin: 0 0 14px 0;
+            font-size: 18px;
+            color: #5c4033;
+            border-bottom: 2px solid #8b5e3c;
+            padding-bottom: 6px;
+        }
+
+        .options {
+            margin: 10px 0;
+        }
+
+        /* Стилизация радио-кнопок */
+        .options label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #5c4033;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        input[type="radio"] {
+            margin-right: 6px;
+            accent-color: #8b5e3c; /* Кофейный акцент для радио */
+            cursor: pointer;
+        }
+
+        /* Разделитель в создателях */
+        hr {
+            border: 0;
+            height: 1px;
+            background: #d9bfae;
+            margin: 15px 0;
+        }
+
+        /* Стили создателей (Makers) */
+        .maker-newbie p {
+            color: #7f8c8d;
+            font-style: italic;
+            font-size: 14px;
+            margin: 0 0 8px 0;
+        }
+
+        .maker-pro p {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 0 0 8px 0;
+        }
+
+        /* Кнопки */
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #8b5e3c;
+            color: #fffaf0;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #5c4033;
+        }
+
+        .alert {
+            margin: 20px auto 0 auto;
+            width: 600px;
+            box-sizing: border-box;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #e8f4fd;
+            color: #2c3e50;
+            border: 1px solid #d9bfae;
+        }
+
+        @media (max-width: 650px) {
+            form { width: 100%; }
+            .container { flex-direction: column; }
+            .alert { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<form th:action="@{/private/place_order}" method="post">
+    <h1>Supplement Order</h1>
+
+    <div class="container">
+
+        <!-- PRODUCT -->
+        <div class="section">
+            <h2>1. Choose product</h2>
+            <div class="options">
+                <input type="radio" id="tea" name="type" value="TEA" checked>
+                <label for="tea">Ice-tea - 1.99$</label><br>
+
+                <input type="radio" id="icecream" name="type" value="ICECREAM">
+                <label for="icecream">France Ice Cream - 2.99$ </label>
+            </div>
+        </div>
+
+        <!-- Maker -->
+        <div class="section">
+            <h2>2. Choose maker</h2>
+            <div class="options">
+                <div class="maker-newbie">
+                    <p>Newbie Maker</p>
+                    <button type="submit" name="implementor" value="NEWBIE">Order from Newbie</button>
+                </div>
+
+                <hr>
+
+                <div class="maker-newbie">
+                    <p>Regular Maker</p>
+                    <button type="submit" name="implementor" value="REGULAR">Order from Regular</button>
+                </div>
+
+                <hr>
+
+                <div class="maker-pro">
+                    <p>Pro Maker</p>
+                    <button type="submit" name="implementor" value="PRO">Order from Pro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div th:if="${orderSuccess}" class="result-card" style="margin: 20px auto; width: 600px; background: #fff7f0; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2); border: 1px solid #d9bfae; box-sizing: border-box;">
+    <h3 style="text-align: center; color: #5c4033; margin-top: 0; border-bottom: 2px solid #8b5e3c; padding-bottom: 8px;">
+        ☕ Order Results
+    </h3>
+
+    <div style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 15px;">
+        <span style="font-weight: bold; color: #8b5e3c;">Product:</span>
+        <span style="color: #3b2f2f; text-transform: capitalize;" th:text="${productType}">icecream</span>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 15px;">
+        <span style="font-weight: bold; color: #8b5e3c;">Prepared By:</span>
+        <span style="color: #3b2f2f;" th:text="${makerType}">NEWBIE</span>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 15px;">
+        <span style="font-weight: bold; color: #8b5e3c;">Time Taken:</span>
+        <span style="color: #3b2f2f;" th:text="${durationMessage}">4 seconds</span>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 15px; border-top: 1px dashed #d9bfae; padding-top: 12px;">
+        <span style="font-weight: bold; font-size: 16px; color: #5c4033;">Final Price:</span>
+        <span style="font-size: 18px; font-weight: bold; color: #d2691e;" th:text="${#numbers.formatDecimal(finalPrice, 1, 2)} + ' $'">1.49 $</span>
+    </div>
+</div>
+
+</body>
+</html>

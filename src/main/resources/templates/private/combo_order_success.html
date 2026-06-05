@@ -3,17 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <title>Thank you for order</title>
-    <link rel="stylesheet" href="/private/coffee_order_success.css">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f0e6; /* светлый кофейный фон */
+            color: #3b2f2f; /* тёмно-коричневый текст */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .success-container {
+            text-align: center;
+            background-color: #fff7f0;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2);
+            min-width: 320px;
+        }
+
+        .success-container h1 {
+            color: #5c4033;
+            font-size: 32px;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        .success-container p {
+            font-size: 18px;
+            margin-bottom: 15px; /* Уменьшил отступ для компактности */
+        }
+
+        .info-text {
+            font-weight: bold;
+            font-size: 22px;
+            color: #8b5e3c;
+            margin: 10px 0;
+        }
+
+        .final-price {
+            font-weight: bold;
+            font-size: 40px;
+            color: #d2691e; /* Выделил итоговую цену чуть ярче */
+            margin: 20px 0;
+        }
+
+        .btn-link {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 24px;
+            background-color: #8b5e3c;
+            color: #fffaf0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background-color 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .btn-link:hover {
+            background-color: #5c4033;
+        }
+    </style>
 </head>
 <body>
 <div class="success-container">
     <h1>Thank you for order!</h1>
 
     <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
-        Price: <span th:text="${price}"></span>
+        Price: $<span th:text="${#numbers.formatDecimal(price, 1, 2)}"></span>
     </p>
     <p style="font-weight: bold; font-size: 22px; color: #8b5e3c;">
         Coffee: <span th:text="${order}"></span>
+    </p>
+    <p th:if="${discount > 0}" class="info-text">
+        Discount: <span th:text="${#numbers.formatDecimal(discount * 100, 0, 0)} + '%'"></span>
+    </p>
+
+    <p th:if="${discount > 0}" class="final-price">
+        Final price: <span th:text="${#numbers.formatDecimal(discount_price, 1, 2)}"></span>
     </p>
 
     <a th:href="@{/}">Main menu</a>

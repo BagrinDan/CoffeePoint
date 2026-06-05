@@ -1,10 +1,27 @@
 package com.example.demo.model.decorator.coffee;
 
+import org.springframework.stereotype.Component;
 
+/*
+    [Concrete Component]
+*/
+
+@Component
 public class Espresso extends Beverage {
+
+    private double price;
+
+    public Espresso(double price){
+        this.price = price;
+    }
+
+    public Espresso(){
+        this.price = 0.99;
+    }
+
     @Override
     public double getPrice() {
-        return 0.99;
+        return price;
     }
 
     @Override
@@ -17,8 +34,4 @@ public class Espresso extends Beverage {
         return "Espresso";
     }
 
-    @Override
-    public Beverage cloneObject() {
-        return new Espresso();
-    }
 }
