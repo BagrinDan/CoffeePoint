@@ -1,10 +1,8 @@
-package com.example.demo.strategy.curente_str;
+package com.example.demo.service.strategy.curente_str;
 
-import com.example.demo.strategy.AiMode;
-import com.example.demo.strategy.AiStrategy;
-import com.example.demo.strategy.dto.OllamaRequest;
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
+import com.example.demo.service.strategy.AiMode;
+import com.example.demo.service.strategy.AiStrategy;
+import com.example.demo.service.strategy.dto.OllamaRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 

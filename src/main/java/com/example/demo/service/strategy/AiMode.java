@@ -1,4 +1,4 @@
-package com.example.demo.strategy;
+package com.example.demo.service.strategy;
 
 public enum AiMode {
     MANUAL,

@@ -1,4 +1,4 @@
-package com.example.demo.strategy.dto;
+package com.example.demo.service.strategy.dto;
 
 
 import lombok.Data;

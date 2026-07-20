@@ -1,12 +1,12 @@
-package com.example.demo.strategy.curente_str;
+package com.example.demo.service.strategy.curente_str;
 
 import com.example.demo.model.composite.CoffeeComposite;
 import com.example.demo.model.dto.Request.service_request.CoffeeOrderRequest;
 import com.example.demo.model.dto.Response.order_response.CoffeeOrderResponse;
 import com.example.demo.service.factory.CoffeeService;
-import com.example.demo.strategy.AiMode;
-import com.example.demo.strategy.AiStrategy;
-import com.example.demo.strategy.dto.OllamaRequest;
+import com.example.demo.service.strategy.AiMode;
+import com.example.demo.service.strategy.AiStrategy;
+import com.example.demo.service.strategy.dto.OllamaRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;

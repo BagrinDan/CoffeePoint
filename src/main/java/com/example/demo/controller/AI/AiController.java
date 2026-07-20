@@ -1,7 +1,7 @@
 package com.example.demo.controller.AI;
 
-import com.example.demo.strategy.ContextAI;
-import com.example.demo.strategy.dto.OllamaRequest;
+import com.example.demo.service.strategy.ContextAI;
+import com.example.demo.service.strategy.dto.OllamaRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
